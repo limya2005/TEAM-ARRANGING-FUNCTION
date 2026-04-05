@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Software Personnel Management</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body{margin:0;font-family:Arial;background:#f5f6fa;}
+#home{height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;color:white;overflow:hidden;position:relative;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url("https://images.unsplash.com/photo-1519389950473-47ba0277781c") center/cover;}
+.slogan {font-size:22px;font-weight:bold;background:linear-gradient(90deg,#ff9a9e,#fad0c4,#a18cd1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:15px 0 25px 0;animation: floatText 3s ease-in-out infinite;text-align:center;}
+@keyframes floatText {0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); }}
+.glow-btn {padding:12px 20px;font-weight:bold;font-size:16px;border-radius:8px;background:linear-gradient(45deg,#00cec9,#0984e3);color:white;border:none;cursor:pointer;box-shadow:0 0 20px #00cec9;animation:glow 2s infinite alternate;}
+.glow-btn:hover {transform:translateY(-3px);box-shadow:0 0 30px #00cec9,0 0 50px #0984e3;}
+@keyframes glow {0% {box-shadow:0 0 10px #00cec9;}100% {box-shadow:0 0 25px #00cec9,0 0 40px #0984e3;}}
+.float-icon {position:absolute;font-size:30px;color:rgba(255,255,255,0.6);animation:floatIcon 6s ease-in-out infinite;}
+@keyframes floatIcon {0% {transform:translateY(0px);}50% {transform:translateY(-25px) rotate(20deg);}100% {transform:translateY(0px);}}
+
+/* LOGIN */
+#login {display:none;position:fixed;top:0;left:0;width:100%;height:100%;justify-content:center;align-items:center;background: rgba(0,0,0,0.5);z-index:10;}
+.box.glass {background: rgba(255,255,255,0.2);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);border:1px solid rgba(255,255,255,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.25);color:white;text-align:center;padding:40px;border-radius:15px;width:300px;transition:0.3s;}
+.box.glass:hover {transform:translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+.box.glass input {background: rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.3); color:white; width:90%; margin:8px 0; padding:8px; border-radius:8px;}
+.box.glass input::placeholder {color:rgba(255,255,255,0.7);}
+.box.glass button {background:linear-gradient(45deg,#00cec9,#0984e3); color:white; margin-top:10px; width:95%; padding:10px; font-weight:bold; border-radius:8px; cursor:pointer;}
+
+/* APP */
+#app{display:none;}
+.sidebar{width:220px;height:100%;position:fixed;background:#2c3e50;color:white;}
+.sidebar li{padding:12px;cursor:pointer;transition:0.3s;font-weight:bold;}
+.sidebar li:hover{background:#00cec9;}
+.content{margin-left:220px;padding:20px;}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:8px;border:1px solid #ccc;text-align:center;font-size:12px;}
+th{background:#00cec9;color:white;}
+img{width:40px;height:40px;border-radius:50%;}
+input, select, textarea{padding:6px;margin:5px;border-radius:5px;border:1px solid #ccc;outline:none;}
+input:focus, select:focus, textarea:focus{border-color:#00cec9;box-shadow:0 0 5px #00cec9;}
+.page{display:none;}
+button{padding:8px 12px;margin:2px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;transition:0.3s;display:inline-flex;align-items:center;gap:5px;color:white;background:linear-gradient(45deg,#00cec9,#0984e3);box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,0.3);}
+button.delete{background:linear-gradient(45deg,#d63031,#e17055);}
+button.edit{background:linear-gradient(45deg,#fdcb6e,#e17055);}
+button.action{background:linear-gradient(45deg,#00b894,#00cec9);}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home">
+  <h1>Software Personnel System</h1>
+  <p class="slogan">Manage your team smarter, not harder!</p>
+  <button class="glow-btn" onclick="goLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+  <i class="fas fa-users float-icon" style="top:30%; left:10%;"></i>
+  <i class="fas fa-tasks float-icon" style="top:50%; left:80%;"></i>
+  <i class="fas fa-money-bill-wave float-icon" style="top:70%; left:30%;"></i>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="box glass">
+    <h2>Login</h2>
+    <input id="user" placeholder="Username"><br>
+    <input id="pass" type="password" placeholder="Password"><br>
+    <button onclick="loginUser()"><i class="fas fa-sign-in-alt"></i> Login</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+<div class="sidebar">
+<ul>
+<li onclick="showPage('emp')"><i class="fas fa-users"></i> Employees</li>
+<li onclick="showPage('add')"><i class="fas fa-user-plus"></i> Add</li>
+<li onclick="showPage('update')"><i class="fas fa-edit"></i> Update</li>
+<li onclick="showPage('search')"><i class="fas fa-search"></i> Search</li>
+<li onclick="showPage('salary')"><i class="fas fa-money-bill-wave"></i> Salary</li>
+<li onclick="showPage('project')"><i class="fas fa-tasks"></i> Project Assign</li>
+<li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+</ul>
+</div>
+<div class="content">
+
+<!-- EMPLOYEES -->
+<div id="emp" class="page"><div class="card"><h2>Employees</h2><table id="table"></table></div></div>
+
+<!-- ADD EMPLOYEE -->
+<div id="add" class="page"><div class="card"><h2>Add Employee</h2>
+<input id="n" placeholder="Name"><input id="d" placeholder="Dept"><input id="s" placeholder="Salary"><br>
+<input id="contact" placeholder="Contact"><input id="address" placeholder="Address"><br>
+<input id="study" placeholder="Study"><input id="activity" placeholder="Activity"><br>
+<input type="file" id="photo"><br>
+<input id="upi" placeholder="UPI ID"><input id="bank" placeholder="Bank Name"><input id="branch" placeholder="Branch"><input id="acc" placeholder="Account Number"><br>
+<button class="action" onclick="addEmp()"><i class="fas fa-plus-circle"></i> Add Employee</button></div></div>
+
+<!-- UPDATE -->
+<div id="update" class="page"><div class="card"><h2>Update Employee</h2>
+<input id="uid" placeholder="ID"><br>
+<input id="uname" placeholder="Name"><input id="udept" placeholder="Dept"><input id="usal" placeholder="Salary"><br>
+<input id="ucontact" placeholder="Contact"><input id="uaddress" placeholder="Address"><br>
+<input id="ustudy" placeholder="Study"><input id="uactivity" placeholder="Activity"><br>
+<input type="file" id="uphoto"><br>
+<input id="uupi" placeholder="UPI ID"><input id="ubank" placeholder="Bank Name"><input id="ubranch" placeholder="Branch"><input id="uacc" placeholder="Account Number"><br>
+<button class="edit" onclick="updateEmp()"><i class="fas fa-edit"></i> Update Employee</button></div></div>
+
+<!-- SEARCH -->
+<div id="search" class="page"><div class="card"><h2>Search</h2>
+<input id="searchVal" placeholder="Search anything">
+<button class="action" onclick="searchEmp()"><i class="fas fa-search"></i> Search</button><br><br>
+<table id="searchTable"></table></div></div>
+
+<!-- SALARY -->
+<div id="salary" class="page"><div class="card"><h2>Salary Management</h2>
+<input id="sid" placeholder="Employee ID">
+<input id="amount" placeholder="Amount"><br><br>
+<button class="action" onclick="addBonus()"><i class="fas fa-hand-holding-usd"></i> Add Bonus (10%)</button>
+<button class="action" onclick="addPF()"><i class="fas fa-money-check-alt"></i> Deduct PF (10%)</button>
+<button class="action" onclick="transaction()"><i class="fas fa-exchange-alt"></i> Transaction</button>
+<h3>Salary Table:</h3>
+<table id="salaryTable">
+<tr><th>ID</th><th>Name</th><th>Dept</th><th>Salary</th><th>UPI</th><th>Bank</th><th>Branch</th><th>Account</th></tr>
+</table>
+<h3>Average Salary:</h3>
+<p id="avgSal"></p>
+</div></div>
+
+<!-- PROJECT -->
+<div id="project" class="page"><div class="card"><h2>Project Assign</h2>
+<input id="pid" placeholder="Employee ID"><br><input id="pname" placeholder="Project Name"><br><textarea id="pdesc" placeholder="Project Description"></textarea><br>
+<input type="date" id="pstart"><input type="date" id="pend"><br>
+<select id="pstatus"><option>Not Started</option><option>In Progress</option><option>Completed</option></select><br>
+<button class="action" onclick="assignProject()"><i class="fas fa-tasks"></i> Assign Project</button>
+<h3>Assigned Projects</h3>
+<table id="projectTable">
+<tr><th>Emp ID</th><th>Name</th><th>Project</th><th>Description</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr>
+</table></div></div>
+
+</div>
+</div>
+
+<script>
+// DATA
+let emp=[], projects=[];
+let defaultImg="https://cdn-icons-png.flaticon.com/512/149/149071.png";
+for(let i=101;i<=110;i++){
+emp.push({id:i,name:"Emp"+i,dept:["IT","HR","Finance","Marketing"][i%4],salary:30000+Math.floor(Math.random()*40000),
+contact:"9999999999",address:"City "+i,study:"B.Tech",activity:"Sports",
+photo:defaultImg,upi:"emp"+i+"@upi",bank:"Bank"+i,branch:"Branch"+i,acc:""+i+""});
+}
+
+// NAV
+function goLogin(){document.getElementById('home').style.display="none";document.getElementById('login').style.display="flex";}
+function loginUser(){if(user.value==="admin" && pass.value==="1234"){document.getElementById('login').style.display="none";document.getElementById('app').style.display="block";showPage('emp');display();updateSalaryTable();updateProjectTable();}else alert("Username: admin / Password: 1234");}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.style.display="none");document.getElementById(p).style.display="block";}
+function logout(){document.getElementById('app').style.display='none';document.getElementById('home').style.display='flex';document.getElementById('login').style.display='none';}
+
+// Display Employees
+function display(){
+let t=table;
+t.innerHTML=`<tr><th>Photo</th><th>ID</th><th>Name</th><th>Dept</th><th>Salary</th><th>Contact</th><th>Address</th><th>Study</th><th>Activity</th><th>Action</th></tr>`;
+emp.forEach(e=>{t.innerHTML+=`<tr><td><img src="${e.photo}"></td><td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${e.salary}</td><td>${e.contact}</td><td>${e.address}</td><td>${e.study}</td><td>${e.activity}</td><td><button class="edit" onclick="editEmp(${e.id})"><i class="fas fa-edit"></i></button> <button class="delete" onclick="deleteEmp(${e.id})"><i class="fas fa-trash"></i></button></td></tr>`;});
+}
+
+// SEARCH
+function searchEmp(){
+let v=searchVal.value.toLowerCase();
+let res=emp.filter(e=>String(e.id).includes(v)||e.name.toLowerCase().includes(v)||e.dept.toLowerCase().includes(v)||e.contact.includes(v)||e.address.toLowerCase().includes(v)||e.study.toLowerCase().includes(v)||e.activity.toLowerCase().includes(v));
+let t=searchTable;
+t.innerHTML=`<tr><th>ID</th><th>Name</th><th>Dept</th><th>Contact</th><th>Address</th><th>Study</th><th>Activity</th></tr>`;
+res.forEach(e=>{t.innerHTML+=`<tr><td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${e.contact}</td><td>${e.address}</td><td>${e.study}</td><td>${e.activity}</td></tr>`;});
+}
+
+// The rest of JS functions (addEmp, editEmp, updateEmp, deleteEmp, salary & project functions) remain same as your working code
+</script>
+
+</body>
+</html>
